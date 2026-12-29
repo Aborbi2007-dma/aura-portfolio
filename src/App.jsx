@@ -36,7 +36,12 @@ export default function App(){
  useEffect(()=>localStorage.setItem('aura-portfolio-courses',JSON.stringify(courses)),[courses]);
  useEffect(()=>localStorage.setItem('aura-portfolio-settings',JSON.stringify(settings)),[settings]);
  const published=useMemo(()=>projects.filter(p=>p.status!=='Draft'),[projects]);
- const wa=(message)=>`https://wa.me/${normalisePhone(settings.whatsapp)}?text=${encodeURIComponent(message)}`;
+ const wa = (message) => {
+  const phone = String(settings.whatsapp || "0244323869")
+    .replace(/\D/g, "")
+    .replace(/^0/, "233");
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+};
  const go=(next)=>{setPage(next);setMobileMenu(false);window.scrollTo({top:0,behavior:'smooth'});};
  const apply=(course)=>window.open(wa(`Hello AURA Academy, I would like to apply for the ${course} course. Please share the class details.`),'_blank','noopener,noreferrer');
  const requestProject=()=>window.open(wa('Hello AURA Digital Solutions, I would like to discuss a website or software project. Please contact me with the next steps.'),'_blank','noopener,noreferrer');
